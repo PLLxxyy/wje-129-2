@@ -1,16 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { getItem, updateItem, User, Item } from '../api';
+import { parseImages } from '../utils';
 
 const CATEGORIES = ['教材', '电子产品', '日用品', '家具', '衣物', '其他'];
-
-function parseImages(imagesStr: string): string[] {
-  try {
-    return JSON.parse(imagesStr);
-  } catch {
-    return [];
-  }
-}
 
 interface Props {
   user: User;
