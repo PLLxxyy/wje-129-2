@@ -167,6 +167,12 @@ export default function ItemDetail({ user }: Props) {
               {item.status !== 'sold' && (
                 <>
                   <button
+                    className="btn btn-outline"
+                    onClick={() => navigate(`/item/${item.id}/edit`)}
+                  >
+                    编辑
+                  </button>
+                  <button
                     className={`btn ${item.status === 'active' ? 'btn-outline' : 'btn-success'}`}
                     onClick={handleToggleStatus}
                     disabled={actionLoading}

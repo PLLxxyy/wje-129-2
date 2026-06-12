@@ -157,7 +157,7 @@ export default function Home({ user }: Props) {
                       <span className="item-tag">{item.category}</span>
                       {item.building && <span className="item-tag">{item.building}</span>}
                     </div>
-                    <span>{formatDate(item.created_at)}</span>
+                    <span>{formatDate(item.updated_at)}</span>
                   </div>
                 </div>
               </div>

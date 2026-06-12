@@ -156,6 +156,20 @@ export async function createItem(data: {
   });
 }
 
+export async function updateItem(id: number, data: {
+  title: string;
+  category: string;
+  description: string;
+  price: number;
+  images: string[];
+  building?: string;
+}) {
+  return request<{ message: string; item: Item }>(`/items/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(data)
+  });
+}
+
 export async function updateItemStatus(id: number, status: string) {
   return request<{ message: string; status: string }>(`/items/${id}/status`, {
     method: 'PUT',

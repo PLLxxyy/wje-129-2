@@ -5,6 +5,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Home from './pages/Home';
 import PostItem from './pages/PostItem';
+import EditItem from './pages/EditItem';
 import ItemDetail from './pages/ItemDetail';
 import ChatPage from './pages/ChatPage';
 import Profile from './pages/Profile';
@@ -80,6 +81,9 @@ export default function App() {
         <Route path="/" element={<Home user={user} />} />
         <Route path="/post" element={
           user ? <PostItem user={user} /> : <Navigate to="/login" />
+        } />
+        <Route path="/item/:id/edit" element={
+          user ? <EditItem user={user} /> : <Navigate to="/login" />
         } />
         <Route path="/item/:id" element={<ItemDetail user={user} />} />
         <Route path="/chat" element={

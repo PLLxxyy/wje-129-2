@@ -148,7 +148,7 @@ export default function Profile({ user }: Props) {
                       <span className={`status-badge status-${item.status}`}>
                         {item.status === 'active' ? '在售' : item.status === 'sold' ? '已售出' : '已下架'}
                       </span>
-                      <span>{formatDate(item.created_at)}</span>
+                      <span>{formatDate(item.updated_at)}</span>
                     </div>
                   </div>
                 </div>
@@ -156,6 +156,15 @@ export default function Profile({ user }: Props) {
                 {/* Action buttons for "my items" tab */}
                 {tab === 'mine' && item.status !== 'sold' && (
                   <div style={{ padding: '8px 16px 12px', display: 'flex', gap: 8 }}>
+                    <button
+                      className="btn btn-sm btn-outline"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigate(`/item/${item.id}/edit`);
+                      }}
+                    >
+                      编辑
+                    </button>
                     <button
                       className={`btn btn-sm ${item.status === 'active' ? 'btn-outline' : 'btn-success'}`}
                       onClick={(e) => {
